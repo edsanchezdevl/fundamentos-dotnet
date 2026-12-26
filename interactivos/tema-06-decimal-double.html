@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 6. decimal o double</title>
+<link rel="stylesheet" href="comun/estilos.css">
+</head>
+<body>
+<main>
+<p><a href="index.html">Todos los recursos</a></p>
+<h1>Tema 6. decimal o double</h1>
+<p class="suave">Suma 0.10 varias veces y compara.</p>
+<div class="fila"><label for="n">Veces que sumas 0.10</label><input type="range" id="n" min="1" max="1000" value="10" style="flex:1;min-width:160px"><strong id="nv"></strong></div>
+<div class="fila" id="rapidos"></div>
+<div class="cols"><div class="grupo"><h2>double</h2><span class="nombre" id="d"></span></div><div class="grupo"><h2>decimal</h2><span class="nombre" id="m"></span></div></div>
+<p class="nota" id="r" aria-live="polite"></p>
+<script>
+const $ = id => document.getElementById(id);
+function pintar() {
+  const n = +$('n').value; let s = 0;
+  for (let i = 0; i < n; i++) s += 0.1;
+  const igual = s === n / 10;
+  $('nv').textContent = n; $('d').textContent = s; $('m').textContent = (n / 10).toFixed(2);
+  $('r').textContent = igual ? 'Aquí coinciden.' : 'No coinciden. Con dinero, esa diferencia es un problema.';
+  $('r').className = 'nota ' + (igual ? 'bien' : 'mal');
+}
+[1, 2, 3, 10, 100, 1000].forEach(v => { const b = document.createElement('button'); b.textContent = v; b.onclick = () => { $('n').value = v; pintar(); }; $('rapidos').append(b); });
+$('n').oninput = pintar; pintar();
+</script>
+</main>
+</body>
+</html>

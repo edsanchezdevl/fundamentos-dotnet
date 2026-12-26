@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 4. ref</title>
+<link rel="stylesheet" href="comun/estilos.css">
+</head>
+<body>
+<main>
+<p><a href="index.html">Todos los recursos</a></p>
+<h1>Tema 4. ref</h1>
+<p class="suave">Sin ref hay dos variables. Con ref hay una sola con dos nombres.</p>
+<div id="app"></div>
+<script>
+window.RECORRIDO = [
+ {
+  "nombre": "Clase sin ref",
+  "codigo": [
+   "var cliente = new Cliente { Nombre = \"Ana\" };",
+   "Procesar(cliente);",
+   "Console.Write(cliente.Nombre);",
+   "",
+   "void Procesar(Cliente c)",
+   "{",
+   "  c.Nombre = \"Luis\";",
+   "  c = new Cliente { Nombre = \"Eva\" };",
+   "}"
+  ],
+  "pasos": [
+   [
+    [
+     0
+    ],
+    {
+     "Variables": {
+      "cliente": "objeto 1"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Nombre = \"Ana\""
+     }
+    },
+    "Nace el objeto 1."
+   ],
+   [
+    [
+     1,
+     4
+    ],
+    {
+     "Variables": {
+      "cliente": "objeto 1",
+      "c": "objeto 1"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Nombre = \"Ana\""
+     }
+    },
+    "c es otra variable. Copia la dirección."
+   ],
+   [
+    [
+     6
+    ],
+    {
+     "Variables": {
+      "cliente": "objeto 1",
+      "c": "objeto 1"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Nombre = \"Luis\""
+     }
+    },
+    "El cambio se ve afuera."
+   ],
+   [
+    [
+     7
+    ],
+    {
+     "Variables": {
+      "cliente": "objeto 1",
+      "c": "objeto 2"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Nombre = \"Luis\"",
+      "objeto 2": "Nombre = \"Eva\""
+     }
+    },
+    "Solo se mueve c."
+   ],
+   [
+    [
+     2
+    ],
+    {
+     "Variables": {
+      "cliente": "objeto 1"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Nombre = \"Luis\"",
+      "objeto 2": "Nombre = \"Eva\""
+     }
+    },
+    "Imprime Luis."
+   ]
+  ]
+ },
+ {
+  "nombre": "Clase con ref",
+  "codigo": [
+   "var cliente = new Cliente { Nombre = \"Ana\" };",
+   "Procesar(ref cliente);",
+   "Console.Write(cliente.Nombre);",
+   "",
+   "void Procesar(ref Cliente c)",
+   "{",
+   "  c.Nombre = \"Luis\";",
+   "  c = new Cliente { Nombre = \"Eva\" };",
+   "}"
+  ],
+  "pasos": [
+   [
+    [
+     0
+    ],
+    {
+     "Variables": {
+      "cliente": "objeto 1"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Nombre = \"Ana\""
+     }
+    },
+    "Nace el objeto 1."
+   ],
+   [
+    [
+     1,
+     4
+    ],
+    {
+     "Variables": {
+      "cliente = c": "objeto 1"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Nombre = \"Ana\""
+     }
+    },
+    "No hay copia. c es otro nombre para cliente."
+   ],
+   [
+    [
+     6
+    ],
+    {
+     "Variables": {
+      "cliente = c": "objeto 1"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Nombre = \"Luis\""
+     }
+    },
+    "Cambia el objeto 1."
+   ],
+   [
+    [
+     7
+    ],
+    {
+     "Variables": {
+      "cliente = c": "objeto 2"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Nombre = \"Luis\"",
+      "objeto 2": "Nombre = \"Eva\""
+     }
+    },
+    "Al mover c también se mueve cliente."
+   ],
+   [
+    [
+     2
+    ],
+    {
+     "Variables": {
+      "cliente": "objeto 2"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Nombre = \"Luis\"",
+      "objeto 2": "Nombre = \"Eva\""
+     }
+    },
+    "Imprime Eva."
+   ]
+  ]
+ },
+ {
+  "nombre": "Arreglo sin ref",
+  "codigo": [
+   "var datos = new int[] { 1, 2 };",
+   "Cambiar(datos);",
+   "Console.Write(datos[0]);",
+   "",
+   "void Cambiar(int[] n)",
+   "{",
+   "  n[0] = 99;",
+   "  n = new int[] { 7 };",
+   "}"
+  ],
+  "pasos": [
+   [
+    [
+     0
+    ],
+    {
+     "Variables": {
+      "datos": "arreglo 1"
+     },
+     "Objetos en el heap": {
+      "arreglo 1": "{ 1, 2 }"
+     }
+    },
+    "Una variable y un arreglo."
+   ],
+   [
+    [
+     1,
+     4
+    ],
+    {
+     "Variables": {
+      "datos": "arreglo 1",
+      "n": "arreglo 1"
+     },
+     "Objetos en el heap": {
+      "arreglo 1": "{ 1, 2 }"
+     }
+    },
+    "n es otra variable con su propia flecha."
+   ],
+   [
+    [
+     6
+    ],
+    {
+     "Variables": {
+      "datos": "arreglo 1",
+      "n": "arreglo 1"
+     },
+     "Objetos en el heap": {
+      "arreglo 1": "{ 99, 2 }"
+     }
+    },
+    "Cambia el arreglo. datos lo ve."
+   ],
+   [
+    [
+     7
+    ],
+    {
+     "Variables": {
+      "datos": "arreglo 1",
+      "n": "arreglo 2"
+     },
+     "Objetos en el heap": {
+      "arreglo 1": "{ 99, 2 }",
+      "arreglo 2": "{ 7 }"
+     }
+    },
+    "Solo se mueve n."
+   ],
+   [
+    [
+     2
+    ],
+    {
+     "Variables": {
+      "datos": "arreglo 1"
+     },
+     "Objetos en el heap": {
+      "arreglo 1": "{ 99, 2 }",
+      "arreglo 2": "{ 7 }"
+     }
+    },
+    "Imprime 99."
+   ]
+  ]
+ },
+ {
+  "nombre": "Arreglo con ref",
+  "codigo": [
+   "var datos = new int[] { 1, 2 };",
+   "Cambiar(ref datos);",
+   "Console.Write(datos[0]);",
+   "",
+   "void Cambiar(ref int[] n)",
+   "{",
+   "  n[0] = 99;",
+   "  n = new int[] { 7 };",
+   "}"
+  ],
+  "pasos": [
+   [
+    [
+     0
+    ],
+    {
+     "Variables": {
+      "datos": "arreglo 1"
+     },
+     "Objetos en el heap": {
+      "arreglo 1": "{ 1, 2 }"
+     }
+    },
+    "Una variable y un arreglo."
+   ],
+   [
+    [
+     1,
+     4
+    ],
+    {
+     "Variables": {
+      "datos = n": "arreglo 1"
+     },
+     "Objetos en el heap": {
+      "arreglo 1": "{ 1, 2 }"
+     }
+    },
+    "No se crea nada. n es otro nombre."
+   ],
+   [
+    [
+     6
+    ],
+    {
+     "Variables": {
+      "datos = n": "arreglo 1"
+     },
+     "Objetos en el heap": {
+      "arreglo 1": "{ 99, 2 }"
+     }
+    },
+    "Cambia el arreglo, igual que sin ref."
+   ],
+   [
+    [
+     7
+    ],
+    {
+     "Variables": {
+      "datos = n": "arreglo 2"
+     },
+     "Objetos en el heap": {
+      "arreglo 1": "{ 99, 2 }",
+      "arreglo 2": "{ 7 }"
+     }
+    },
+    "Solo hay una variable, así que datos se va con ella.",
+    {
+     "t": "Si n se mueve a { 7 }, ¿a dónde queda apuntando datos?",
+     "o": [
+      "Se queda en { 99, 2 }",
+      "Se va a { 7 }"
+     ],
+     "c": 1,
+     "f": "Con ref solo hay una variable."
+    }
+   ],
+   [
+    [
+     2
+    ],
+    {
+     "Variables": {
+      "datos": "arreglo 2"
+     },
+     "Objetos en el heap": {
+      "arreglo 1": "{ 99, 2 }",
+      "arreglo 2": "{ 7 }"
+     }
+    },
+    "Imprime 7."
+   ]
+  ]
+ }
+];
+</script>
+<script src="comun/recorrido.js"></script>
+</main>
+</body>
+</html>

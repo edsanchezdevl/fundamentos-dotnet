@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 7. Nullables</title>
+<link rel="stylesheet" href="comun/estilos.css">
+</head>
+<body>
+<main>
+<p><a href="index.html">Todos los recursos</a></p>
+<h1>Tema 7. Nullables</h1>
+<p class="suave">Cambia qué está en null y mira qué da cada línea.</p>
+<div class="fila"><span>cliente</span><button data-k="c" data-v="1">existe</button><button data-k="c" data-v="">null</button></div>
+<div class="fila" id="correo"><span>cliente.Correo</span><button data-k="m" data-v="1">"ana@correo.mx"</button><button data-k="m" data-v="">null</button></div>
+<pre>cliente.Correo.ToUpper()</pre><p id="r1"></p>
+<pre>cliente?.Correo?.ToUpper()</pre><p id="r2"></p>
+<pre>cliente?.Correo?.ToUpper() ?? "SIN CORREO"</pre><p id="r3"></p>
+<script>
+const s = { c: true, m: true }, botones = document.querySelectorAll('button[data-k]');
+function poner(id, t, mal) { const e = document.getElementById(id); e.textContent = t; e.className = mal ? 'mal' : 'bien'; }
+function pintar() {
+  botones.forEach(b => b.setAttribute('aria-pressed', s[b.dataset.k] === !!b.dataset.v));
+  document.getElementById('correo').style.visibility = s.c ? 'visible' : 'hidden';
+  const ok = s.c && s.m, v = '"ANA@CORREO.MX"';
+  poner('r1', ok ? v : 'Truena con NullReferenceException', !ok); poner('r2', ok ? v : 'null'); poner('r3', ok ? v : '"SIN CORREO"');
+}
+botones.forEach(b => b.onclick = () => { s[b.dataset.k] = !!b.dataset.v; pintar(); });
+pintar();
+</script>
+</main>
+</body>
+</html>

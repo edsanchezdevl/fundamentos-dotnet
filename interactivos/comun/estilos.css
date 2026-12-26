@@ -1,0 +1,22 @@
+:root{--fondo:#fff;--texto:#1f1f1e;--suave:#62615c;--panel:#f3f2ee;--linea:#d9d7cf;--acento:#0c5a9e;--acento-fondo:#e6f1fb;--bien:#2f6410;--mal:#a32d2d;--c1:#3c3489;--c1f:#eeedfe;--c2:#085041;--c2f:#e1f5ee;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--fondo:#1c1c1b;--texto:#eeede8;--suave:#b0aea5;--panel:#2a2a28;--linea:#45443f;--acento:#a9d0f5;--acento-fondo:#143a5c;--bien:#a8d67a;--mal:#f2a0a0;--c1:#cecbf6;--c1f:#3c3489;--c2:#9fe1cb;--c2f:#085041}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.6 system-ui,sans-serif}
+main{max-width:820px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:24px;line-height:1.3;margin:8px 0}h2{font-size:15px;margin:0 0 6px}
+a{color:var(--acento)}
+button{font:inherit;font-size:15px;color:var(--texto);background:transparent;border:1px solid var(--linea);border-radius:8px;padding:6px 14px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:var(--panel);border-color:var(--suave)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+.fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.codigo,pre{font:14px/1.8 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.codigo div{padding:0 8px;border-left:3px solid transparent}
+.codigo .on{background:var(--acento-fondo);color:var(--acento);border-left-color:var(--acento)}
+pre{background:var(--panel);border-radius:8px;padding:12px 14px;margin:12px 0}
+.grupo{border:1px solid var(--linea);border-radius:10px;padding:10px 12px;margin:0 0 12px}
+.dato{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:3px 0;font-size:15px}
+.nombre{font-family:ui-monospace,Consolas,monospace;min-width:70px}
+.ficha{background:var(--panel);border-radius:8px;padding:1px 10px;font-size:14px}
+.f1{background:var(--c1f);color:var(--c1)}.f2{background:var(--c2f);color:var(--c2)}
+.nota{min-height:52px;margin:16px 0}.suave{color:var(--suave);font-size:14px}.bien{color:var(--bien)}.mal{color:var(--mal)}

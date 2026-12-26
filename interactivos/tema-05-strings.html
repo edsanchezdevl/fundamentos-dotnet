@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 5. Strings e inmutabilidad</title>
+<link rel="stylesheet" href="comun/estilos.css">
+</head>
+<body>
+<main>
+<p><a href="index.html">Todos los recursos</a></p>
+<h1>Tema 5. Strings e inmutabilidad</h1>
+<p class="suave">Un string no cambia. Cada operación crea otro.</p>
+<div id="app"></div>
+<script>
+window.RECORRIDO = [
+ {
+  "nombre": "Strings",
+  "codigo": [
+   "var folio = \"a1\";",
+   "var copia = folio;",
+   "copia.ToUpper();",
+   "copia = copia.ToUpper();"
+  ],
+  "pasos": [
+   [
+    [
+     0
+    ],
+    {
+     "Variables": {
+      "folio": "string 1"
+     },
+     "Strings en el heap": {
+      "string 1": "\"a1\""
+     }
+    },
+    "Nace un string. folio tiene su dirección."
+   ],
+   [
+    [
+     1
+    ],
+    {
+     "Variables": {
+      "folio": "string 1",
+      "copia": "string 1"
+     },
+     "Strings en el heap": {
+      "string 1": "\"a1\""
+     }
+    },
+    "Las dos apuntan al mismo string."
+   ],
+   [
+    [
+     2
+    ],
+    {
+     "Variables": {
+      "folio": "string 1",
+      "copia": "string 1"
+     },
+     "Strings en el heap": {
+      "string 1": "\"a1\"",
+      "sin guardar": "\"A1\""
+     }
+    },
+    "ToUpper regresa otro string, pero nadie lo guardó.",
+    {
+     "t": "Después de copia.ToUpper(), ¿cuánto vale copia?",
+     "o": [
+      "\"A1\"",
+      "\"a1\""
+     ],
+     "c": 1,
+     "f": "Fíjate si hay un = que guarde el resultado."
+    }
+   ],
+   [
+    [
+     3
+    ],
+    {
+     "Variables": {
+      "folio": "string 1",
+      "copia": "string 2"
+     },
+     "Strings en el heap": {
+      "string 1": "\"a1\"",
+      "string 2": "\"A1\""
+     }
+    },
+    "Ahora sí se guarda. folio sigue en \"a1\"."
+   ]
+  ]
+ }
+];
+</script>
+<script src="comun/recorrido.js"></script>
+</main>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/ejercicios/">
+    <Project Path="ejercicios/Modulo01.Tests/Modulo01.Tests.csproj" />
+    <Project Path="ejercicios/Modulo01/Modulo01.csproj" />
+  </Folder>
+  <Folder Name="/proyecto-cfdi/">
+    <Project Path="proyecto-cfdi/Cfdi.Dominio.Tests/Cfdi.Dominio.Tests.csproj" />
+    <Project Path="proyecto-cfdi/Cfdi.Dominio/Cfdi.Dominio.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 2. Stack y heap</title>
+<link rel="stylesheet" href="comun/estilos.css">
+</head>
+<body>
+<main>
+<p><a href="index.html">Todos los recursos</a></p>
+<h1>Tema 2. Stack y heap</h1>
+<p class="suave">Mira qué queda en cada zona mientras corre el programa.</p>
+<div id="app"></div>
+<script>
+window.RECORRIDO = [
+ {
+  "nombre": "Stack y heap",
+  "codigo": [
+   "struct Importe { public decimal Monto; }",
+   "class Recibo { public Importe Total; }",
+   "",
+   "var importe = new Importe { Monto = 100 };",
+   "var recibo = new Recibo();",
+   "Cobrar(recibo, importe);",
+   "",
+   "void Cobrar(Recibo r, Importe i)",
+   "{",
+   "  r.Total = i;",
+   "  i.Monto = 999;",
+   "  var extra = new Recibo();",
+   "}"
+  ],
+  "pasos": [
+   [
+    [
+     3
+    ],
+    {
+     "Stack: programa principal": {
+      "importe": "Monto = 100"
+     },
+     "Heap": {
+      "(vacío)": "nada"
+     }
+    },
+    "Importe es struct y es variable local. El dato queda en el stack."
+   ],
+   [
+    [
+     4
+    ],
+    {
+     "Stack: programa principal": {
+      "importe": "Monto = 100",
+      "recibo": "objeto 1"
+     },
+     "Heap": {
+      "objeto 1": "Total.Monto = 0"
+     }
+    },
+    "El objeto nace en el heap. En el stack queda su dirección. Su Total es struct y vive dentro del objeto."
+   ],
+   [
+    [
+     5,
+     7
+    ],
+    {
+     "Stack: Cobrar": {
+      "r": "objeto 1",
+      "i": "Monto = 100"
+     },
+     "Stack: programa principal": {
+      "importe": "Monto = 100",
+      "recibo": "objeto 1"
+     },
+     "Heap": {
+      "objeto 1": "Total.Monto = 0"
+     }
+    },
+    "Se apila un bloque nuevo. r copia la dirección, i copia el dato."
+   ],
+   [
+    [
+     9
+    ],
+    {
+     "Stack: Cobrar": {
+      "r": "objeto 1",
+      "i": "Monto = 100"
+     },
+     "Stack: programa principal": {
+      "importe": "Monto = 100",
+      "recibo": "objeto 1"
+     },
+     "Heap": {
+      "objeto 1": "Total.Monto = 100"
+     }
+    },
+    "Se copia el dato de i dentro del objeto 1."
+   ],
+   [
+    [
+     10
+    ],
+    {
+     "Stack: Cobrar": {
+      "r": "objeto 1",
+      "i": "Monto = 999"
+     },
+     "Stack: programa principal": {
+      "importe": "Monto = 100",
+      "recibo": "objeto 1"
+     },
+     "Heap": {
+      "objeto 1": "Total.Monto = 100"
+     }
+    },
+    "Cambia solo i."
+   ],
+   [
+    [
+     11
+    ],
+    {
+     "Stack: Cobrar": {
+      "r": "objeto 1",
+      "i": "Monto = 999",
+      "extra": "objeto 2"
+     },
+     "Stack: programa principal": {
+      "importe": "Monto = 100",
+      "recibo": "objeto 1"
+     },
+     "Heap": {
+      "objeto 1": "Total.Monto = 100",
+      "objeto 2": "Total.Monto = 0"
+     }
+    },
+    "Nace el objeto 2. Solo extra tiene su dirección."
+   ],
+   [
+    [
+     12
+    ],
+    {
+     "Stack: programa principal": {
+      "importe": "Monto = 100",
+      "recibo": "objeto 1"
+     },
+     "Heap": {
+      "objeto 1": "Total.Monto = 100",
+      "objeto 2": "nadie apunta aquí"
+     }
+    },
+    "Termina el método y su bloque desaparece. El objeto 2 sigue en el heap.",
+    {
+     "t": "Al terminar el método, ¿se libera el objeto 2 en ese instante?",
+     "o": [
+      "Sí",
+      "No"
+     ],
+     "c": 1,
+     "f": "Desaparece la variable extra. El objeto está en el heap."
+    }
+   ],
+   [
+    [],
+    {
+     "Stack: programa principal": {
+      "importe": "Monto = 100",
+      "recibo": "objeto 1"
+     },
+     "Heap": {
+      "objeto 1": "Total.Monto = 100"
+     }
+    },
+    "Después pasa el garbage collector y libera el objeto 2. Él decide cuándo."
+   ]
+  ]
+ }
+];
+</script>
+<script src="comun/recorrido.js"></script>
+</main>
+</body>
+</html>

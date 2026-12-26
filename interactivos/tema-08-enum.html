@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 8. enum</title>
+<link rel="stylesheet" href="comun/estilos.css">
+</head>
+<body>
+<main>
+<p><a href="index.html">Todos los recursos</a></p>
+<h1>Tema 8. enum</h1>
+<p class="suave">Un enum por dentro es un número. Mueve la barra.</p>
+<pre>enum TipoComprobante { Ingreso = 1, Egreso = 2, Pago = 3 }
+
+var tipo = (TipoComprobante)<span id="v"></span>;
+Console.Write(tipo);</pre>
+<div class="fila"><label for="n">Número</label><input type="range" id="n" min="0" max="5" value="1" style="flex:1"></div>
+<div class="grupo"><h2>Imprime</h2><span class="nombre" id="t"></span></div>
+<p class="nota" id="r" aria-live="polite"></p>
+<script>
+const $ = id => document.getElementById(id), nombres = { 1: 'Ingreso', 2: 'Egreso', 3: 'Pago' };
+function pintar() {
+  const n = +$('n').value, x = nombres[n];
+  $('v').textContent = n; $('t').textContent = x || n;
+  $('r').textContent = x ? 'El número tiene nombre, así que sale el nombre.' : n === 0 ? 'El 0 no tiene nombre, así que sale el número. Es lo que trae un enum sin asignar.' : 'No tiene nombre, así que sale el número. C# no truena.';
+}
+$('n').oninput = pintar; pintar();
+</script>
+</main>
+</body>
+</html>

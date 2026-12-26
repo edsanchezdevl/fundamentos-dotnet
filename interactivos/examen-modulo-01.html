@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examen del Módulo 1</title>
+<link rel="stylesheet" href="comun/estilos.css">
+</head>
+<body>
+<main>
+<p><a href="index.html">Todos los recursos</a></p>
+<h1>Examen del Módulo 1</h1>
+<p class="suave">Nueve preguntas cerradas. La abierta fue: ¿qué diferencia hay entre un tipo por referencia y pasar por referencia?</p>
+<div id="app"></div>
+<script>
+window.PRACTICA = [
+ {
+  "t": "¿Qué imprime?",
+  "c": "class Factura { public decimal Total; }\n\nvar a = new Factura { Total = 100 };\nvar b = a;\nb.Total = 200;\nb = new Factura { Total = 300 };\nConsole.Write(a.Total);",
+  "o": [
+   "100",
+   "300",
+   "200"
+  ],
+  "ok": 2,
+  "p": "b cambió el objeto de a antes de irse a otro."
+ },
+ {
+  "t": "Dentro de un método, ¿dónde viven los tres decimales?",
+  "c": "var montos = new decimal[3];",
+  "o": [
+   "En el heap, dentro del arreglo",
+   "En el stack",
+   "La mitad en cada lado"
+  ],
+  "ok": 0,
+  "p": "Viven donde vive quien los contiene."
+ },
+ {
+  "t": "Un método crea 10,000 facturas y termina. ¿Cuándo se libera la memoria?",
+  "c": "",
+  "o": [
+   "En cuanto termina",
+   "Cuando pase el garbage collector",
+   "Al cerrar el programa"
+  ],
+  "ok": 1,
+  "p": "Quedan como candidatas. Él decide cuándo."
+ },
+ {
+  "t": "¿Cuántas veces hay boxing?",
+  "c": "int n = 7;\nobject a = n;\nobject b = a;\nobject c = n;\nint m = (int)c;",
+  "o": [
+   "4",
+   "3",
+   "2"
+  ],
+  "ok": 2,
+  "p": "Solo en a y en c."
+ },
+ {
+  "t": "¿Qué imprime?",
+  "c": "void Subir(ref decimal p) { p += 10; }\nvoid Bajar(decimal p) { p -= 50; }\n\ndecimal precio = 100;\nSubir(ref precio);\nBajar(precio);\nConsole.Write(precio);",
+  "o": [
+   "60",
+   "110",
+   "100"
+  ],
+  "ok": 1,
+  "p": "Bajar no lleva ref, así que trabaja con una copia."
+ },
+ {
+  "t": "¿Qué imprime?",
+  "c": "var s = \"a1\";\nvar t = s;\nt = t.ToUpper();\ns.Replace(\"a\", \"b\");\nConsole.Write(s + t);",
+  "o": [
+   "a1A1",
+   "b1A1",
+   "A1A1"
+  ],
+  "ok": 0,
+  "p": "El resultado de Replace no se guardó."
+ },
+ {
+  "t": "¿Qué imprime?",
+  "c": "decimal r = 500m + 3 / 4;\nConsole.Write(r);",
+  "o": [
+   "500.75",
+   "501",
+   "500"
+  ],
+  "ok": 2,
+  "p": "3 / 4 es int entre int y da 0."
+ },
+ {
+  "t": "¿Cuánto valen x y y?",
+  "c": "decimal subtotal = 500m;\ndecimal? descuento = null;\n\nvar x = subtotal - descuento ?? 0m;\nvar y = subtotal - (descuento ?? 0m);",
+  "o": [
+   "500 y 500",
+   "0 y 500",
+   "null y 500"
+  ],
+  "ok": 1,
+  "p": "Sin paréntesis, primero resta y da null."
+ },
+ {
+  "t": "¿Qué imprime?",
+  "c": "enum Estatus { Pendiente = 1, Pagada = 2 }\nclass Pago { public Estatus Estatus { get; set; } }\n\nvar pago = new Pago();\nConsole.Write(pago.Estatus);",
+  "o": [
+   "0",
+   "Pendiente",
+   "No compila"
+  ],
+  "ok": 0,
+  "p": "Sin asignar vale 0, y el 0 no tiene nombre."
+ }
+];
+</script>
+<script src="comun/practica.js"></script>
+</main>
+</body>
+</html>

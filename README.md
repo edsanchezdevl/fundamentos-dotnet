@@ -22,9 +22,9 @@ flowchart LR
 
 | Módulo | Tema | Semanas | Estado | Examen |
 |:--:|---|:--:|---|:--:|
-| 0 | Arranque y diagnóstico | 1 | En curso | No aplica |
-| 1 | Tipos y memoria | 2 | Pendiente | - |
-| 2 | Clases y objetos | 2 | Pendiente | - |
+| 0 | [Arranque y diagnóstico](modulos/00-arranque.md) | 1 | Terminado | No aplica |
+| 1 | [Tipos y memoria](modulos/01-tipos-y-memoria.md) | 2 | Terminado | Aprobado en 2a vuelta |
+| 2 | Clases y objetos | 2 | Sigue | - |
 | 3 | Herencia y polimorfismo | 2 | Pendiente | - |
 | 4 | Genéricos | 1 | Pendiente | - |
 | 5 | Delegados y lambdas | 1 | Pendiente | - |
@@ -45,6 +45,7 @@ flowchart LR
 4. Preguntas de "¿qué imprime este código y por qué?".
 5. Ejercicio con pruebas en xUnit.
 6. Explicación con mis palabras.
+7. Recurso interactivo en HTML para ver el tema paso a paso.
 
 ## Reglas
 
@@ -62,26 +63,26 @@ flowchart LR
 <details>
 <summary><b>Módulo 0. Arranque</b></summary>
 
-- [ ] Diagnóstico
-- [ ] Crear el repo y su estructura
-- [ ] Crear la solución de .NET
-- [ ] Primera prueba con xUnit
+- [x] Diagnóstico
+- [x] Crear el repo y su estructura
+- [x] Crear la solución de .NET
+- [x] Primera prueba con xUnit
 
 </details>
 
 <details>
 <summary><b>Módulo 1. Tipos y memoria</b></summary>
 
-- [ ] Tipos por valor y por referencia
-- [ ] Stack y heap
-- [ ] Boxing y unboxing
-- [ ] Paso de parámetros: `ref`, `out`, `in`
-- [ ] Strings e inmutabilidad
-- [ ] Tipos numéricos: cuándo usar `decimal` y cuándo `double`
-- [ ] Nullables
-- [ ] `struct`, `enum` y tuplas
-- [ ] **Proyecto:** modelar importe, RFC y moneda
-- [ ] **Examen**
+- [x] Tipos por valor y por referencia
+- [x] Stack y heap
+- [x] Boxing y unboxing
+- [x] Paso de parámetros: `ref`, `out`, `in`
+- [x] Strings e inmutabilidad
+- [x] Tipos numéricos: cuándo usar `decimal` y cuándo `double`
+- [x] Nullables
+- [x] `struct`, `enum` y tuplas
+- [x] **Proyecto:** modelar importe, RFC y moneda
+- [x] **Examen**
 
 </details>
 
@@ -280,9 +281,14 @@ Es una aplicación de consola que crece con cada módulo. Al final debe poder:
 
 ```text
 fundamentos-dotnet/
-├── README.md          plan y avance
-├── modulos/           un .md por módulo
-├── ejercicios/        código y pruebas por módulo
-├── proyecto-cfdi/     proyecto que va creciendo
-└── glosario.md        conceptos con mis palabras
+├── README.md              plan y avance
+├── modulos/               un .md por módulo
+├── interactivos/          recorridos y exámenes en HTML
+├── ejercicios/            código y pruebas por módulo
+├── experimentos/          archivos .cs sueltos para probar ideas
+├── proyecto-cfdi/         proyecto que va creciendo
+├── glosario.md            conceptos con mis palabras
+└── prompt-continuidad.md  para seguir el curso en otro chat
 ```
+
+Los recursos de `interactivos/` se abren en el navegador. GitHub solo muestra su código. El inicio es `interactivos/index.html`.

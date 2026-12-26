@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 1. Valor y referencia</title>
+<link rel="stylesheet" href="comun/estilos.css">
+</head>
+<body>
+<main>
+<p><a href="index.html">Todos los recursos</a></p>
+<h1>Tema 1. Valor y referencia</h1>
+<p class="suave">Avanza paso a paso y mira a qué objeto apunta cada variable.</p>
+<div id="app"></div>
+<script>
+window.RECORRIDO = [
+ {
+  "nombre": "Dos variables, un objeto",
+  "codigo": [
+   "var mazda = new Carro();",
+   "var nissan = new Carro();",
+   "var toyota = nissan;",
+   "toyota.Llanta = \"G\";",
+   "Console.Write(mazda.Llanta + nissan.Llanta + toyota.Llanta);"
+  ],
+  "pasos": [
+   [
+    [
+     0
+    ],
+    {
+     "Variables": {
+      "mazda": "objeto 1"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Llanta = \"F\""
+     }
+    },
+    "Primer new: nace el objeto 1."
+   ],
+   [
+    [
+     1
+    ],
+    {
+     "Variables": {
+      "mazda": "objeto 1",
+      "nissan": "objeto 2"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Llanta = \"F\"",
+      "objeto 2": "Llanta = \"F\""
+     }
+    },
+    "Segundo new: nace el objeto 2."
+   ],
+   [
+    [
+     2
+    ],
+    {
+     "Variables": {
+      "mazda": "objeto 1",
+      "nissan": "objeto 2",
+      "toyota": "objeto 2"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Llanta = \"F\"",
+      "objeto 2": "Llanta = \"F\""
+     }
+    },
+    "Aquí no hay new. Toyota apunta al mismo objeto que nissan."
+   ],
+   [
+    [
+     3
+    ],
+    {
+     "Variables": {
+      "mazda": "objeto 1",
+      "nissan": "objeto 2",
+      "toyota": "objeto 2"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Llanta = \"F\"",
+      "objeto 2": "Llanta = \"G\""
+     }
+    },
+    "Cambia el objeto 2. Lo ven nissan y toyota."
+   ],
+   [
+    [
+     4
+    ],
+    {
+     "Variables": {
+      "mazda": "objeto 1",
+      "nissan": "objeto 2",
+      "toyota": "objeto 2"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Llanta = \"F\"",
+      "objeto 2": "Llanta = \"G\""
+     }
+    },
+    "Imprime FGG."
+   ]
+  ]
+ },
+ {
+  "nombre": "Método con class",
+  "codigo": [
+   "var mazda = new Carro();",
+   "Cambiar(mazda);",
+   "",
+   "void Cambiar(Carro c)",
+   "{",
+   "  c.Llanta = \"G\";",
+   "  c = new Carro();",
+   "  c.Llanta = \"Z\";",
+   "}",
+   "",
+   "Console.Write(mazda.Llanta);"
+  ],
+  "pasos": [
+   [
+    [
+     0
+    ],
+    {
+     "Variables": {
+      "mazda": "objeto 1"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Llanta = \"F\""
+     }
+    },
+    "Nace el objeto 1."
+   ],
+   [
+    [
+     1,
+     3
+    ],
+    {
+     "Variables": {
+      "mazda": "objeto 1",
+      "c": "objeto 1"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Llanta = \"F\""
+     }
+    },
+    "Línea oculta: Carro c = mazda. Los dos apuntan al objeto 1."
+   ],
+   [
+    [
+     5
+    ],
+    {
+     "Variables": {
+      "mazda": "objeto 1",
+      "c": "objeto 1"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Llanta = \"G\""
+     }
+    },
+    "c todavía está en el objeto 1, así que mazda también ve la G."
+   ],
+   [
+    [
+     6
+    ],
+    {
+     "Variables": {
+      "mazda": "objeto 1",
+      "c": "objeto 2"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Llanta = \"G\"",
+      "objeto 2": "Llanta = \"F\""
+     }
+    },
+    "Nace el objeto 2. Solo se mueve c."
+   ],
+   [
+    [
+     7
+    ],
+    {
+     "Variables": {
+      "mazda": "objeto 1",
+      "c": "objeto 2"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Llanta = \"G\"",
+      "objeto 2": "Llanta = \"Z\""
+     }
+    },
+    "La Z cae en el objeto 2. Mazda no la ve."
+   ],
+   [
+    [
+     10
+    ],
+    {
+     "Variables": {
+      "mazda": "objeto 1"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Llanta = \"G\"",
+      "objeto 2": "Llanta = \"Z\""
+     }
+    },
+    "Imprime G. La variable c ya no existe."
+   ]
+  ]
+ },
+ {
+  "nombre": "Método con struct",
+  "codigo": [
+   "var mazda = new Carro();",
+   "Cambiar(mazda);",
+   "",
+   "void Cambiar(Carro c)",
+   "{",
+   "  c.Llanta = \"G\";",
+   "  c = new Carro();",
+   "  c.Llanta = \"Z\";",
+   "}",
+   "",
+   "Console.Write(mazda.Llanta);"
+  ],
+  "pasos": [
+   [
+    [
+     0
+    ],
+    {
+     "Variables": {
+      "mazda": "Llanta = \"F\""
+     }
+    },
+    "Ahora Carro es struct. La variable guarda el dato."
+   ],
+   [
+    [
+     1,
+     3
+    ],
+    {
+     "Variables": {
+      "mazda": "Llanta = \"F\"",
+      "c": "Llanta = \"F\""
+     }
+    },
+    "Se copia el dato completo."
+   ],
+   [
+    [
+     5
+    ],
+    {
+     "Variables": {
+      "mazda": "Llanta = \"F\"",
+      "c": "Llanta = \"G\""
+     }
+    },
+    "Cambia solo la copia."
+   ],
+   [
+    [
+     6
+    ],
+    {
+     "Variables": {
+      "mazda": "Llanta = \"F\"",
+      "c": "Llanta = \"F\""
+     }
+    },
+    "c recibe un dato nuevo. Mazda sigue igual."
+   ],
+   [
+    [
+     7
+    ],
+    {
+     "Variables": {
+      "mazda": "Llanta = \"F\"",
+      "c": "Llanta = \"Z\""
+     }
+    },
+    "Otra vez cambia solo la copia."
+   ],
+   [
+    [
+     10
+    ],
+    {
+     "Variables": {
+      "mazda": "Llanta = \"F\""
+     }
+    },
+    "Imprime F."
+   ]
+  ]
+ },
+ {
+  "nombre": "El punto de quiebre",
+  "codigo": [
+   "class Factura { public decimal Total = 100; }",
+   "",
+   "void Ajustar(Factura f)",
+   "{",
+   "  f.Total = 150;",
+   "  var g = f;",
+   "  f = new Factura();",
+   "  g.Total = 300;",
+   "  f.Total = 500;",
+   "}",
+   "",
+   "var factura = new Factura();",
+   "Ajustar(factura);",
+   "Console.Write(factura.Total);"
+  ],
+  "pasos": [
+   [
+    [
+     11
+    ],
+    {
+     "Variables": {
+      "factura": "objeto 1"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Total = 100"
+     }
+    },
+    "Nace el objeto 1."
+   ],
+   [
+    [
+     12,
+     2
+    ],
+    {
+     "Variables": {
+      "factura": "objeto 1",
+      "f": "objeto 1"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Total = 100"
+     }
+    },
+    "f recibe una copia de la dirección."
+   ],
+   [
+    [
+     4
+    ],
+    {
+     "Variables": {
+      "factura": "objeto 1",
+      "f": "objeto 1"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Total = 150"
+     }
+    },
+    "Se ve afuera, porque es el mismo objeto."
+   ],
+   [
+    [
+     5
+    ],
+    {
+     "Variables": {
+      "factura": "objeto 1",
+      "f": "objeto 1",
+      "g": "objeto 1"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Total = 150"
+     }
+    },
+    "g es otra variable hacia el mismo objeto. No hay new."
+   ],
+   [
+    [
+     6
+    ],
+    {
+     "Variables": {
+      "factura": "objeto 1",
+      "f": "objeto 2",
+      "g": "objeto 1"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Total = 150",
+      "objeto 2": "Total = 100"
+     }
+    },
+    "Punto de quiebre: f se va al objeto 2."
+   ],
+   [
+    [
+     7
+    ],
+    {
+     "Variables": {
+      "factura": "objeto 1",
+      "f": "objeto 2",
+      "g": "objeto 1"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Total = 300",
+      "objeto 2": "Total = 100"
+     }
+    },
+    "g sigue en el objeto 1, igual que factura."
+   ],
+   [
+    [
+     8
+    ],
+    {
+     "Variables": {
+      "factura": "objeto 1",
+      "f": "objeto 2",
+      "g": "objeto 1"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Total = 300",
+      "objeto 2": "Total = 500"
+     }
+    },
+    "El 500 cae en el objeto 2."
+   ],
+   [
+    [
+     13
+    ],
+    {
+     "Variables": {
+      "factura": "objeto 1"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Total = 300",
+      "objeto 2": "Total = 500"
+     }
+    },
+    "Imprime 300, porque factura apunta al objeto 1.",
+    {
+     "t": "¿Qué imprime?",
+     "o": [
+      "150",
+      "300",
+      "500"
+     ],
+     "c": 1,
+     "f": "Mira a qué objeto apunta factura."
+    }
+   ]
+  ]
+ }
+];
+</script>
+<script src="comun/recorrido.js"></script>
+</main>
+</body>
+</html>

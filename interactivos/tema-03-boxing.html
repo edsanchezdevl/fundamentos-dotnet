@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 3. Boxing y unboxing</title>
+<link rel="stylesheet" href="comun/estilos.css">
+</head>
+<body>
+<main>
+<p><a href="index.html">Todos los recursos</a></p>
+<h1>Tema 3. Boxing y unboxing</h1>
+<p class="suave">Mira cuándo se crea una caja y cuándo no.</p>
+<div id="app"></div>
+<script>
+window.RECORRIDO = [
+ {
+  "nombre": "Boxing",
+  "codigo": [
+   "int n = 5;",
+   "object caja = n;",
+   "n = 8;",
+   "int m = (int)caja;",
+   "object otra = caja;",
+   "string s = \"A1\";",
+   "object t = s;",
+   "long x = (long)caja;"
+  ],
+  "pasos": [
+   [
+    [
+     0
+    ],
+    {
+     "Stack": {
+      "n": "5"
+     },
+     "Heap": {
+      "(vacío)": "nada"
+     }
+    },
+    "n es int. Guarda el dato directo."
+   ],
+   [
+    [
+     1
+    ],
+    {
+     "Stack": {
+      "n": "5",
+      "caja": "caja 1"
+     },
+     "Heap": {
+      "caja 1": "int, valor 5"
+     }
+    },
+    "Boxing. Se crea una caja y el 5 se copia adentro."
+   ],
+   [
+    [
+     2
+    ],
+    {
+     "Stack": {
+      "n": "8",
+      "caja": "caja 1"
+     },
+     "Heap": {
+      "caja 1": "int, valor 5"
+     }
+    },
+    "Cambia n. La caja tiene su propia copia."
+   ],
+   [
+    [
+     3
+    ],
+    {
+     "Stack": {
+      "n": "8",
+      "caja": "caja 1",
+      "m": "5"
+     },
+     "Heap": {
+      "caja 1": "int, valor 5"
+     }
+    },
+    "Unboxing. El dato sale de la caja."
+   ],
+   [
+    [
+     4
+    ],
+    {
+     "Stack": {
+      "n": "8",
+      "caja": "caja 1",
+      "m": "5",
+      "otra": "caja 1"
+     },
+     "Heap": {
+      "caja 1": "int, valor 5"
+     }
+    },
+    "No hay boxing. Solo se copia la dirección."
+   ],
+   [
+    [
+     5
+    ],
+    {
+     "Stack": {
+      "n": "8",
+      "caja": "caja 1",
+      "m": "5",
+      "otra": "caja 1",
+      "s": "string 2"
+     },
+     "Heap": {
+      "caja 1": "int, valor 5",
+      "string 2": "\"A1\""
+     }
+    },
+    "Un string ya vive en el heap."
+   ],
+   [
+    [
+     6
+    ],
+    {
+     "Stack": {
+      "n": "8",
+      "caja": "caja 1",
+      "m": "5",
+      "otra": "caja 1",
+      "s": "string 2",
+      "t": "string 2"
+     },
+     "Heap": {
+      "caja 1": "int, valor 5",
+      "string 2": "\"A1\""
+     }
+    },
+    "Va a object, pero no hay boxing. Se copia la dirección del string.",
+    {
+     "t": "¿Hay boxing en object t = s?",
+     "o": [
+      "Sí",
+      "No"
+     ],
+     "c": 1,
+     "f": "Lo de la derecha es string. ¿Es tipo por valor?"
+    }
+   ],
+   [
+    [
+     7
+    ],
+    {
+     "Stack": {
+      "n": "8",
+      "caja": "caja 1",
+      "m": "5",
+      "otra": "caja 1",
+      "s": "string 2",
+      "t": "string 2"
+     },
+     "Heap": {
+      "caja 1": "int, valor 5",
+      "string 2": "\"A1\""
+     }
+    },
+    "Truena con InvalidCastException. La caja tiene un int y solo sale como int."
+   ]
+  ]
+ }
+];
+</script>
+<script src="comun/recorrido.js"></script>
+</main>
+</body>
+</html>

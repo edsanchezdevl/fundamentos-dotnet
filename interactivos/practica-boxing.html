@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica de boxing</title>
+<link rel="stylesheet" href="comun/estilos.css">
+</head>
+<body>
+<main>
+<p><a href="index.html">Todos los recursos</a></p>
+<h1>Práctica de boxing</h1>
+<p class="suave">La pregunta que sirve: ¿lo de la derecha es tipo por valor?</p>
+<div id="app"></div>
+<script>
+window.PRACTICA = [
+ {
+  "t": "¿Hay boxing en la última línea?",
+  "c": "object o = 5;",
+  "o": [
+   "Hay boxing",
+   "No hay boxing"
+  ],
+  "ok": 0,
+  "p": "int es tipo por valor."
+ },
+ {
+  "t": "¿Hay boxing en la última línea?",
+  "c": "object o = \"Hola\";",
+  "o": [
+   "Hay boxing",
+   "No hay boxing"
+  ],
+  "ok": 1,
+  "p": "string es tipo por referencia."
+ },
+ {
+  "t": "¿Hay boxing en la última línea?",
+  "c": "object o = 10.5m;",
+  "o": [
+   "Hay boxing",
+   "No hay boxing"
+  ],
+  "ok": 0,
+  "p": "decimal es tipo por valor."
+ },
+ {
+  "t": "¿Hay boxing en la última línea?",
+  "c": "object o = new Cliente();   // Cliente es class",
+  "o": [
+   "Hay boxing",
+   "No hay boxing"
+  ],
+  "ok": 1,
+  "p": "Una class ya vive en el heap."
+ },
+ {
+  "t": "¿Hay boxing en la última línea?",
+  "c": "object o = true;",
+  "o": [
+   "Hay boxing",
+   "No hay boxing"
+  ],
+  "ok": 0,
+  "p": "bool es tipo por valor."
+ },
+ {
+  "t": "¿Hay boxing en la última línea?",
+  "c": "object caja = 5;\nint n = (int)caja;",
+  "o": [
+   "Hay boxing",
+   "No hay boxing"
+  ],
+  "ok": 1,
+  "p": "Es al revés. Eso es unboxing."
+ },
+ {
+  "t": "¿Hay boxing en la última línea?",
+  "c": "object o = new int[] { 1, 2 };",
+  "o": [
+   "Hay boxing",
+   "No hay boxing"
+  ],
+  "ok": 1,
+  "p": "El arreglo es tipo por referencia."
+ },
+ {
+  "t": "¿Hay boxing en la última línea?",
+  "c": "object o = Moneda.MXN;   // Moneda es enum",
+  "o": [
+   "Hay boxing",
+   "No hay boxing"
+  ],
+  "ok": 0,
+  "p": "Un enum es tipo por valor."
+ },
+ {
+  "t": "¿Hay boxing en la última línea?",
+  "c": "object caja = 5;\nobject o = caja;",
+  "o": [
+   "Hay boxing",
+   "No hay boxing"
+  ],
+  "ok": 1,
+  "p": "Solo se copia la dirección."
+ },
+ {
+  "t": "¿Hay boxing en la última línea?",
+  "c": "string s = \"A1\";\nobject o = s;",
+  "o": [
+   "Hay boxing",
+   "No hay boxing"
+  ],
+  "ok": 1,
+  "p": "string ya es tipo por referencia."
+ }
+];
+</script>
+<script src="comun/practica.js"></script>
+</main>
+</body>
+</html>
