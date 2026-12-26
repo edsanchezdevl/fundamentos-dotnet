@@ -20,22 +20,22 @@ flowchart LR
 
 ## Avance
 
-| Módulo | Tema | Semanas | Estado | Examen |
-|:--:|---|:--:|---|:--:|
-| 0 | [Arranque y diagnóstico](modulos/00-arranque.md) | 1 | Terminado | No aplica |
-| 1 | [Tipos y memoria](modulos/01-tipos-y-memoria.md) | 2 | Terminado | Aprobado en 2a vuelta |
-| 2 | Clases y objetos | 2 | Sigue | - |
-| 3 | Herencia y polimorfismo | 2 | Pendiente | - |
-| 4 | Genéricos | 1 | Pendiente | - |
-| 5 | Delegados y lambdas | 1 | Pendiente | - |
-| 6 | Colecciones | 2 | Pendiente | - |
-| 7 | LINQ | 2 | Pendiente | - |
-| 8 | Errores y ciclo de vida | 1 | Pendiente | - |
-| 9 | Streams y documentos | 2 | Pendiente | - |
-| 10 | Async y concurrencia | 2 | Pendiente | - |
-| 11 | Inyección de dependencias | 2 | Pendiente | - |
-| 12 | SOLID, patrones y pruebas | 2 | Pendiente | - |
-| 13 | Cierre | 2 | Pendiente | - |
+| Módulo | Tema                                             | Semanas | Estado    |        Examen         |
+| :----: | ------------------------------------------------ | :-----: | --------- | :-------------------: |
+|   0    | [Arranque y diagnóstico](modulos/00-arranque.md) |    1    | Terminado |       No aplica       |
+|   1    | [Tipos y memoria](modulos/01-tipos-y-memoria.md) |    2    | Terminado | Aprobado en 2a vuelta |
+|   2    | Clases y objetos                                 |    2    | Sigue     |           -           |
+|   3    | Herencia y polimorfismo                          |    2    | Pendiente |           -           |
+|   4    | Genéricos                                        |    1    | Pendiente |           -           |
+|   5    | Delegados y lambdas                              |    1    | Pendiente |           -           |
+|   6    | Colecciones                                      |    2    | Pendiente |           -           |
+|   7    | LINQ                                             |    2    | Pendiente |           -           |
+|   8    | Errores y ciclo de vida                          |    1    | Pendiente |           -           |
+|   9    | Streams y documentos                             |    2    | Pendiente |           -           |
+|   10   | Async y concurrencia                             |    2    | Pendiente |           -           |
+|   11   | Inyección de dependencias                        |    2    | Pendiente |           -           |
+|   12   | SOLID, patrones y pruebas                        |    2    | Pendiente |           -           |
+|   13   | Cierre                                           |    2    | Pendiente |           -           |
 
 ## Cómo estudio cada tema
 
@@ -291,4 +291,4 @@ fundamentos-dotnet/
 └── prompt-continuidad.md  para seguir el curso en otro chat
 ```
 
-Los recursos de `interactivos/` se abren en el navegador. GitHub solo muestra su código. El inicio es `interactivos/index.html`.
+[Ver los recursos interactivos](https://edsanchezdevl.github.io/fundamentos-dotnet/interactivos/)
