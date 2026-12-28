@@ -24,8 +24,8 @@ flowchart LR
 | :----: | ------------------------------------------------ | :-----: | --------- | :-------------------: |
 |   0    | [Arranque y diagnóstico](modulos/00-arranque.md) |    1    | Terminado |       No aplica       |
 |   1    | [Tipos y memoria](modulos/01-tipos-y-memoria.md) |    2    | Terminado | Aprobado en 2a vuelta |
-|   2    | Clases y objetos                                 |    2    | Sigue     |           -           |
-|   3    | Herencia y polimorfismo                          |    2    | Pendiente |           -           |
+|   2    | [Clases y objetos](modulos/02-clases-y-objetos.md) |    2    | Terminado | Aprobado en 2a vuelta |
+|   3    | Herencia y polimorfismo                          |    2    | Sigue     |           -           |
 |   4    | Genéricos                                        |    1    | Pendiente |           -           |
 |   5    | Delegados y lambdas                              |    1    | Pendiente |           -           |
 |   6    | Colecciones                                      |    2    | Pendiente |           -           |
@@ -91,15 +91,15 @@ flowchart LR
 <details>
 <summary><b>Módulo 2. Clases y objetos</b></summary>
 
-- [ ] Clase, objeto y estado
-- [ ] Encapsulamiento y modificadores de acceso
-- [ ] Constructores, campos y propiedades
-- [ ] `static`: miembros y clases
-- [ ] `sealed` y `partial`
-- [ ] `record` y clases inmutables
-- [ ] Igualdad: `Equals`, `==` y `GetHashCode`
-- [ ] **Proyecto:** `Comprobante`, `Emisor`, `Receptor` y `Concepto`
-- [ ] **Examen**
+- [x] Clase, objeto y estado
+- [x] Encapsulamiento y modificadores de acceso
+- [x] Constructores, campos y propiedades
+- [x] `static`: miembros y clases
+- [x] `sealed` y `partial`
+- [x] `record` y clases inmutables
+- [x] Igualdad: `Equals`, `==` y `GetHashCode`
+- [x] **Proyecto:** `Comprobante`, `Emisor`, `Receptor` y `Concepto`
+- [x] **Examen**
 
 </details>
 

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 2, tema 5. partial</title>
+<link rel="stylesheet" href="comun/estilos.css">
+</head>
+<body>
+<main>
+<p><a href="index.html">Todos los recursos</a></p>
+<h1>Módulo 2, tema 5. partial</h1>
+<p class="suave">La herramienta vuelve a generar su archivo cuando cambia la base de datos.</p>
+<div id="app"></div>
+<script>
+window.OPCIONES = {
+ "pregunta": "¿Dónde escribes tu método NombreCompleto?",
+ "opciones": [
+  {
+   "nombre": "En el archivo generado",
+   "codigo": "// Cliente.g.cs, lo escribe la herramienta\npartial class Cliente\n{\n    public string Nombre { get; set; }\n    public string Apellido { get; set; }\n    public string NombreCompleto() => $\"{Nombre} {Apellido}\";\n}",
+   "filas": [
+    [
+     "Antes de regenerar",
+     "Funciona.",
+     "bien"
+    ],
+    [
+     "Después de regenerar",
+     "La herramienta reescribe el archivo y tu método se pierde.",
+     "mal"
+    ]
+   ],
+   "nota": "Nunca hay que escribir en un archivo generado."
+  },
+  {
+   "nombre": "En mi propio archivo",
+   "codigo": "// Cliente.g.cs, lo escribe la herramienta\npartial class Cliente\n{\n    public string Nombre { get; set; }\n    public string Apellido { get; set; }\n}\n\n// Cliente.cs, lo escribo yo\npartial class Cliente\n{\n    public string NombreCompleto() => $\"{Nombre} {Apellido}\";\n}",
+   "filas": [
+    [
+     "Antes de regenerar",
+     "Funciona. Son dos archivos y una sola clase.",
+     "bien"
+    ],
+    [
+     "Después de regenerar",
+     "Tu método sigue ahí.",
+     "bien"
+    ]
+   ],
+   "nota": "Para esto existe partial."
+  }
+ ]
+};
+</script>
+<script src="comun/opciones.js"></script>
+</main>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 2, tema 7. Igualdad</title>
+<link rel="stylesheet" href="comun/estilos.css">
+</head>
+<body>
+<main>
+<p><a href="index.html">Todos los recursos</a></p>
+<h1>Módulo 2, tema 7. Igualdad</h1>
+<p class="suave">Cómo busca un HashSet según cómo declares Clave.</p>
+<div id="app"></div>
+<script>
+window.RECORRIDO = [
+ {
+  "nombre": "class",
+  "codigo": [
+   "var set = new HashSet<Clave>();",
+   "set.Add(new Clave(\"84111506\"));",
+   "",
+   "set.Contains(new Clave(\"84111506\"));"
+  ],
+  "pasos": [
+   [
+    [
+     1
+    ],
+    {
+     "Cajones (números de ejemplo)": {
+      "Cajón 0": "vacío",
+      "Cajón 1": "\"84111506\"",
+      "Cajón 2": "vacío",
+      "Cajón 3": "vacío"
+     }
+    },
+    "El hash code sale de cuál objeto es. Le toca el cajón 1."
+   ],
+   [
+    [
+     3
+    ],
+    {
+     "Cajones (números de ejemplo)": {
+      "Cajón 0": "vacío",
+      "Cajón 1": "\"84111506\"",
+      "Cajón 2": "vacío",
+      "Cajón 3": "vacío"
+     },
+     "Dónde busca": {
+      "Cajón": "3"
+     }
+    },
+    "Es otro objeto, con otro hash. Lo busca en el cajón 3."
+   ],
+   [
+    [
+     3
+    ],
+    {
+     "Cajones (números de ejemplo)": {
+      "Cajón 0": "vacío",
+      "Cajón 1": "\"84111506\"",
+      "Cajón 2": "vacío",
+      "Cajón 3": "vacío"
+     },
+     "Dónde busca": {
+      "Cajón": "3"
+     }
+    },
+    "Está vacío. Da False aunque los datos sean iguales."
+   ]
+  ]
+ },
+ {
+  "nombre": "class con solo Equals",
+  "codigo": [
+   "var set = new HashSet<Clave>();",
+   "set.Add(new Clave(\"84111506\"));",
+   "",
+   "set.Contains(new Clave(\"84111506\"));"
+  ],
+  "pasos": [
+   [
+    [
+     1
+    ],
+    {
+     "Cajones (números de ejemplo)": {
+      "Cajón 0": "vacío",
+      "Cajón 1": "\"84111506\"",
+      "Cajón 2": "vacío",
+      "Cajón 3": "vacío"
+     }
+    },
+    "Equals ya compara datos, pero el hash sigue saliendo de cuál objeto es."
+   ],
+   [
+    [
+     3
+    ],
+    {
+     "Cajones (números de ejemplo)": {
+      "Cajón 0": "vacío",
+      "Cajón 1": "\"84111506\"",
+      "Cajón 2": "vacío",
+      "Cajón 3": "vacío"
+     },
+     "Dónde busca": {
+      "Cajón": "3"
+     }
+    },
+    "Busca en otro cajón."
+   ],
+   [
+    [
+     3
+    ],
+    {
+     "Cajones (números de ejemplo)": {
+      "Cajón 0": "vacío",
+      "Cajón 1": "\"84111506\"",
+      "Cajón 2": "vacío",
+      "Cajón 3": "vacío"
+     },
+     "Dónde busca": {
+      "Cajón": "3"
+     }
+    },
+    "Da False. Equals ni se llamó. El compilador avisa con CS0659."
+   ]
+  ]
+ },
+ {
+  "nombre": "record",
+  "codigo": [
+   "var set = new HashSet<Clave>();",
+   "set.Add(new Clave(\"84111506\"));",
+   "",
+   "set.Contains(new Clave(\"84111506\"));"
+  ],
+  "pasos": [
+   [
+    [
+     1
+    ],
+    {
+     "Cajones (números de ejemplo)": {
+      "Cajón 0": "vacío",
+      "Cajón 1": "vacío",
+      "Cajón 2": "\"84111506\"",
+      "Cajón 3": "vacío"
+     }
+    },
+    "El hash code sale de los datos. Le toca el cajón 2."
+   ],
+   [
+    [
+     3
+    ],
+    {
+     "Cajones (números de ejemplo)": {
+      "Cajón 0": "vacío",
+      "Cajón 1": "vacío",
+      "Cajón 2": "\"84111506\"",
+      "Cajón 3": "vacío"
+     },
+     "Dónde busca": {
+      "Cajón": "2"
+     }
+    },
+    "Mismos datos, mismo hash. Va al cajón 2."
+   ],
+   [
+    [
+     3
+    ],
+    {
+     "Cajones (números de ejemplo)": {
+      "Cajón 0": "vacío",
+      "Cajón 1": "vacío",
+      "Cajón 2": "\"84111506\"",
+      "Cajón 3": "vacío"
+     },
+     "Dónde busca": {
+      "Cajón": "2"
+     }
+    },
+    "Lo encuentra y Equals confirma. Da True."
+   ]
+  ]
+ }
+];
+</script>
+<script src="comun/recorrido.js"></script>
+</main>
+</body>
+</html>

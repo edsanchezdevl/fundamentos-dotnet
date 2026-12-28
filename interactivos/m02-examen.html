@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examen del Módulo 2</title>
+<link rel="stylesheet" href="comun/estilos.css">
+</head>
+<body>
+<main>
+<p><a href="index.html">Todos los recursos</a></p>
+<h1>Examen del Módulo 2</h1>
+<p class="suave">Nueve preguntas cerradas. La abierta fue: ¿cuándo usas class y cuándo record?</p>
+<div id="app"></div>
+<script>
+window.PRACTICA = [
+ {
+  "t": "¿Cuánto vale el saldo de a y el de b?",
+  "c": "class Cuenta\n{\n    public decimal Saldo { get; private set; }\n    public void Depositar(decimal monto) { Saldo += monto; }\n}\n\nvar a = new Cuenta();\nvar b = new Cuenta();\nvar c = a;\nc.Depositar(50m);",
+  "o": [
+   "0 y 0",
+   "50 y 0",
+   "50 y 50"
+  ],
+  "ok": 1,
+  "p": "c y a son la misma cuenta. b tiene la suya."
+ },
+ {
+  "t": "Con esa misma clase, ¿qué línea compila desde afuera?",
+  "c": "",
+  "o": [
+   "cuenta.Saldo = 100m;",
+   "cuenta.Saldo += 1m;",
+   "Console.Write(cuenta.Saldo);"
+  ],
+  "ok": 2,
+  "p": "Con private set, afuera solo se lee."
+ },
+ {
+  "t": "¿Qué pasa con la última línea?",
+  "c": "class Producto\n{\n    public string Clave { get; }\n    public Producto(string clave) { Clave = clave; }\n}\n\nvar p = new Producto();",
+  "o": [
+   "No compila, falta la clave",
+   "Compila y Clave queda en null",
+   "Compila y truena al ejecutar"
+  ],
+  "ok": 0,
+  "p": "Al escribir un constructor, el vacío desaparece."
+ },
+ {
+  "t": "¿Qué imprime?",
+  "c": "class Folio\n{\n    public static int Ultimo;\n    public int Numero;\n    public Folio() { Ultimo++; Numero = Ultimo; }\n}\n\nvar x = new Folio();\nvar y = new Folio();\nConsole.Write($\"{x.Numero} {y.Numero} {Folio.Ultimo}\");",
+  "o": [
+   "1 1 1",
+   "2 2 2",
+   "1 2 2"
+  ],
+  "ok": 2,
+  "p": "Cada Numero es de su objeto. Ultimo es uno solo."
+ },
+ {
+  "t": "¿Por qué un método static no puede usar directamente la propiedad Saldo?",
+  "c": "",
+  "o": [
+   "Porque Saldo es private set",
+   "Porque no hay un objeto del cual leerla",
+   "Porque static solo acepta enteros"
+  ],
+  "ok": 1,
+  "p": "Antes del punto está la clase, no una cuenta."
+ },
+ {
+  "t": "¿Qué impide sealed?",
+  "c": "",
+  "o": [
+   "Que otra clase herede de ella",
+   "Que se use en otros proyectos",
+   "Que se cree más de un objeto"
+  ],
+  "ok": 0,
+  "p": "No limita dónde se usa."
+ },
+ {
+  "t": "Dos objetos con los mismos datos. ¿Qué da a == b?",
+  "c": "var a = new Domicilio(\"64000\");\nvar b = new Domicilio(\"64000\");\nConsole.Write(a == b);",
+  "o": [
+   "record True, class True",
+   "record False, class True",
+   "record True, class False"
+  ],
+  "ok": 2,
+  "p": "record compara datos. class compara si es el mismo objeto."
+ },
+ {
+  "t": "Desde afuera, ¿qué pasa con la última línea?",
+  "c": "class Pedido\n{\n    public List<string> Notas { get; } = new();\n}\n\nvar pedido = new Pedido();\npedido.Notas.Add(\"Urgente\");",
+  "o": [
+   "No compila, porque Notas no tiene set",
+   "Compila y la nota se agrega",
+   "Compila, pero no agrega nada"
+  ],
+  "ok": 1,
+  "p": "El get protege la dirección, no el contenido."
+ },
+ {
+  "t": "Repaso del Módulo 1. ¿En qué línea hay boxing?",
+  "c": "object a = 5m;             // línea 1\nobject b = \"A1\";           // línea 2\nobject c = new Pedido();   // línea 3",
+  "o": [
+   "Solo en la 1",
+   "En la 1 y la 2",
+   "En las tres"
+  ],
+  "ok": 0,
+  "p": "decimal es tipo por valor. Los otros dos ya son tipos por referencia."
+ }
+];
+</script>
+<script src="comun/practica.js"></script>
+</main>
+</body>
+</html>

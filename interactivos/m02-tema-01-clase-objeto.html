@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 2, tema 1. Clase, objeto y estado</title>
+<link rel="stylesheet" href="comun/estilos.css">
+</head>
+<body>
+<main>
+<p><a href="index.html">Todos los recursos</a></p>
+<h1>Módulo 2, tema 1. Clase, objeto y estado</h1>
+<p class="suave">Mira qué existe en memoria y a quién apunta this.</p>
+<div id="app"></div>
+<script>
+window.RECORRIDO = [
+ {
+  "nombre": "Comprobante",
+  "codigo": [
+   "class Comprobante",
+   "{",
+   "  public string Folio = \"\";",
+   "  public string Estatus = \"Vigente\";",
+   "",
+   "  public void Cancelar()",
+   "  {",
+   "    this.Estatus = \"Cancelado\";",
+   "  }",
+   "}",
+   "",
+   "var a = new Comprobante { Folio = \"A1\" };",
+   "var b = new Comprobante { Folio = \"A2\" };",
+   "a.Cancelar();",
+   "var c = b;",
+   "c.Cancelar();"
+  ],
+  "pasos": [
+   [
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    {
+     "Variables": {
+      "(ninguna)": "-"
+     },
+     "Objetos en el heap": {
+      "(ninguno)": "-"
+     }
+    },
+    "Esto es la clase. Todavía no existe ningún comprobante."
+   ],
+   [
+    [
+     11
+    ],
+    {
+     "Variables": {
+      "a": "objeto 1"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Folio \"A1\", Vigente"
+     }
+    },
+    "El new crea el primer objeto, con sus propios datos."
+   ],
+   [
+    [
+     12
+    ],
+    {
+     "Variables": {
+      "a": "objeto 1",
+      "b": "objeto 2"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Folio \"A1\", Vigente",
+      "objeto 2": "Folio \"A2\", Vigente"
+     }
+    },
+    "Otro new, otro objeto."
+   ],
+   [
+    [
+     13,
+     7
+    ],
+    {
+     "Variables": {
+      "a": "objeto 1",
+      "b": "objeto 2",
+      "this": "objeto 1"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Folio \"A1\", Cancelado",
+      "objeto 2": "Folio \"A2\", Vigente"
+     }
+    },
+    "this es el objeto que está antes del punto. Aquí es a."
+   ],
+   [
+    [
+     14
+    ],
+    {
+     "Variables": {
+      "a": "objeto 1",
+      "b": "objeto 2",
+      "c": "objeto 2"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Folio \"A1\", Cancelado",
+      "objeto 2": "Folio \"A2\", Vigente"
+     }
+    },
+    "No hay new. c es otra variable hacia el objeto 2."
+   ],
+   [
+    [
+     15,
+     7
+    ],
+    {
+     "Variables": {
+      "a": "objeto 1",
+      "b": "objeto 2",
+      "c": "objeto 2",
+      "this": "objeto 2"
+     },
+     "Objetos en el heap": {
+      "objeto 1": "Folio \"A1\", Cancelado",
+      "objeto 2": "Folio \"A2\", Cancelado"
+     }
+    },
+    "this es el objeto 2. Por eso b también queda cancelado.",
+    {
+     "t": "Después de c.Cancelar(), ¿cuánto vale b.Estatus?",
+     "o": [
+      "Vigente",
+      "Cancelado"
+     ],
+     "c": 1,
+     "f": "Fíjate a qué objeto apuntan b y c."
+    }
+   ]
+  ]
+ }
+];
+</script>
+<script src="comun/recorrido.js"></script>
+</main>
+</body>
+</html>

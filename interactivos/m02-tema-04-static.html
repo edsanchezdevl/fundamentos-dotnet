@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 2, tema 4. static</title>
+<link rel="stylesheet" href="comun/estilos.css">
+</head>
+<body>
+<main>
+<p><a href="index.html">Todos los recursos</a></p>
+<h1>Módulo 2, tema 4. static</h1>
+<p class="suave">Un dato static existe una sola vez.</p>
+<div id="app"></div>
+<script>
+window.RECORRIDO = [
+ {
+  "nombre": "Contador",
+  "codigo": [
+   "class Comprobante",
+   "{",
+   "  public static int Creados { get; private set; }",
+   "  public string Folio { get; }",
+   "",
+   "  public Comprobante(string folio)",
+   "  {",
+   "    Folio = folio;",
+   "    Creados++;",
+   "  }",
+   "}",
+   "",
+   "Console.WriteLine(Comprobante.Creados);",
+   "var a = new Comprobante(\"A1\");",
+   "var b = new Comprobante(\"A2\");",
+   "Console.WriteLine(Comprobante.Creados);"
+  ],
+  "pasos": [
+   [
+    [
+     12
+    ],
+    {
+     "La clase (una sola)": {
+      "Creados": "0"
+     },
+     "Los objetos": {
+      "(ninguno)": "-"
+     }
+    },
+    "Imprime 0. Se puede leer sin tener ningún objeto."
+   ],
+   [
+    [
+     13,
+     7
+    ],
+    {
+     "La clase (una sola)": {
+      "Creados": "0"
+     },
+     "Los objetos": {
+      "a": "Folio = \"A1\""
+     }
+    },
+    "Folio se guarda dentro del objeto."
+   ],
+   [
+    [
+     13,
+     8
+    ],
+    {
+     "La clase (una sola)": {
+      "Creados": "1"
+     },
+     "Los objetos": {
+      "a": "Folio = \"A1\""
+     }
+    },
+    "Creados sube en la clase."
+   ],
+   [
+    [
+     14,
+     8
+    ],
+    {
+     "La clase (una sola)": {
+      "Creados": "2"
+     },
+     "Los objetos": {
+      "a": "Folio = \"A1\"",
+      "b": "Folio = \"A2\""
+     }
+    },
+    "El segundo objeto sube el mismo contador.",
+    {
+     "t": "El segundo objeto ejecuta Creados++. ¿Cuánto vale después?",
+     "o": [
+      "1",
+      "2"
+     ],
+     "c": 1,
+     "f": "¿Creados está dentro de b o en la clase?"
+    }
+   ],
+   [
+    [
+     15
+    ],
+    {
+     "La clase (una sola)": {
+      "Creados": "2"
+     },
+     "Los objetos": {
+      "a": "Folio = \"A1\"",
+      "b": "Folio = \"A2\""
+     }
+    },
+    "Imprime 2. Hay dos Folio y un solo Creados."
+   ]
+  ]
+ },
+ {
+  "nombre": "Copiar el contador",
+  "codigo": [
+   "class Turno",
+   "{",
+   "  public static int Contador;",
+   "  public int Numero;",
+   "  public Turno() { Contador++; Numero = Contador; }",
+   "}",
+   "",
+   "var primero = new Turno();",
+   "var segundo = new Turno();"
+  ],
+  "pasos": [
+   [
+    [
+     2,
+     3
+    ],
+    {
+     "La clase (una sola)": {
+      "Contador": "0"
+     },
+     "Los objetos": {
+      "(ninguno)": "-"
+     }
+    },
+    "Contador es de la clase. Numero será de cada objeto."
+   ],
+   [
+    [
+     7,
+     4
+    ],
+    {
+     "La clase (una sola)": {
+      "Contador": "1"
+     },
+     "Los objetos": {
+      "primero": "Numero = 1"
+     }
+    },
+    "primero guarda su propia copia del 1."
+   ],
+   [
+    [
+     8,
+     4
+    ],
+    {
+     "La clase (una sola)": {
+      "Contador": "2"
+     },
+     "Los objetos": {
+      "primero": "Numero = 1",
+      "segundo": "Numero = 2"
+     }
+    },
+    "Contador llega a 2. El Numero de primero no cambia.",
+    {
+     "t": "Después de crear el segundo, ¿cuánto vale primero.Numero?",
+     "o": [
+      "1",
+      "2"
+     ],
+     "c": 0,
+     "f": "Numero no es static. Cada turno tiene el suyo."
+    }
+   ]
+  ]
+ }
+];
+</script>
+<script src="comun/recorrido.js"></script>
+</main>
+</body>
+</html>

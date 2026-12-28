@@ -5,54 +5,75 @@ namespace Cfdi.Dominio.Tests;
 public class RfcTests
 {
     [Fact]
-    public void TryCrear_LimpiaElTexto()
+    public void Rfc_NoSePuedeCrearConNew()
     {
-        var seCreo = Rfc.TryCrear(" xaxx010101000 ", out var rfc);
-
-        Assert.True(seCreo);
-        Assert.Equal("XAXX010101000", rfc.Valor);
+        // GetConstructors regresa solo los constructores públicos.
+        Assert.Empty(typeof(Rfc).GetConstructors());
     }
 
     [Fact]
-    public void TryCrear_ConNullRegresaFalse()
+    public void Crear_LimpiaElTexto()
     {
-        var seCreo = Rfc.TryCrear(null, out var rfc);
+        var rfc = Rfc.Crear(" xaxx010101000 ");
 
-        Assert.False(seCreo);
-        Assert.Equal(default(Rfc), rfc);
+        Assert.Equal("XAXX010101000", rfc?.Valor);
     }
 
     [Fact]
-    public void TryCrear_ConLargoIncorrectoRegresaFalse()
+    public void Crear_ConNullRegresaNull()
     {
-        Assert.False(Rfc.TryCrear("AAA010101AA", out _));
-        Assert.False(Rfc.TryCrear("XAXX0101010001", out _));
-        Assert.False(Rfc.TryCrear("   ", out _));
+        Assert.Null(Rfc.Crear(null));
     }
 
     [Fact]
-    public void TryCrear_ElMismoRfcEscritoDistintoEsIgual()
+    public void Crear_ConLargoIncorrectoRegresaNull()
     {
-        Rfc.TryCrear("aaa010101aaa", out var a);
-        Rfc.TryCrear(" AAA010101AAA", out var b);
+        Assert.Null(Rfc.Crear("hola"));
+        Assert.Null(Rfc.Crear("AAA010101AA"));
+        Assert.Null(Rfc.Crear("XAXX0101010001"));
+    }
 
-        Assert.Equal("AAA010101AAA", a.Valor);
-        Assert.Equal(a, b);
+    [Fact]
+    public void Crear_LosEspaciosNoCuentanParaElLargo()
+    {
+        // Son 12 caracteres contando los espacios.
+        Assert.Null(Rfc.Crear("hola        "));
     }
 
     [Fact]
     public void ObtenerTipo_DoceCaracteresEsMoral()
     {
-        var rfc = new Rfc("AAA010101AAA");
+        var rfc = Rfc.Crear("AAA010101AAA");
 
-        Assert.Equal(TipoPersona.Moral, rfc.ObtenerTipo());
+        Assert.Equal(TipoPersona.Moral, rfc?.ObtenerTipo());
     }
 
     [Fact]
     public void ObtenerTipo_TreceCaracteresEsFisica()
     {
-        var rfc = new Rfc("XAXX010101000");
+        var rfc = Rfc.Crear("XAXX010101000");
 
-        Assert.Equal(TipoPersona.Fisica, rfc.ObtenerTipo());
+        Assert.Equal(TipoPersona.Fisica, rfc?.ObtenerTipo());
+    }
+
+        [Fact]
+    public void Rfc_ConElMismoTextoSonIguales()
+    {
+        var a = Rfc.Crear("AAA010101AAA");
+        var b = Rfc.Crear(" aaa010101aaa ");
+
+        Assert.Equal(a, b);
+    }
+
+    [Fact]
+    public void Rfc_UnHashSetNoGuardaRepetidos()
+    {
+        var clientes = new HashSet<Rfc?>
+        {
+            Rfc.Crear("AAA010101AAA"),
+            Rfc.Crear(" aaa010101aaa ")
+        };
+
+        Assert.Single(clientes);
     }
 }

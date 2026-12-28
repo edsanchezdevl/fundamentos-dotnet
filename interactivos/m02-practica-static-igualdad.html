@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica: static e igualdad</title>
+<link rel="stylesheet" href="comun/estilos.css">
+</head>
+<body>
+<main>
+<p><a href="index.html">Todos los recursos</a></p>
+<h1>Práctica: static e igualdad</h1>
+<p class="suave">Lo que más me costó del Módulo 2.</p>
+<div id="app"></div>
+<script>
+window.PRACTICA = [
+ {
+  "t": "¿Qué imprime?",
+  "c": "class Empleado\n{\n    public string Nombre { get; }\n    public Empleado(string nombre) { Nombre = nombre; }\n}\n\nvar a = new Empleado(\"Luis\");\nvar b = new Empleado(\"Luis\");\nConsole.Write(a == b);",
+  "o": [
+   "True",
+   "False"
+  ],
+  "ok": 1,
+  "p": "class pregunta si es el mismo objeto. Son dos."
+ },
+ {
+  "t": "¿Qué imprime?",
+  "c": "class Empleado\n{\n    public string Nombre { get; }\n    public Empleado(string nombre) { Nombre = nombre; }\n}\n\nvar a = new Empleado(\"Luis\");\nvar b = a;\nConsole.Write(a == b);",
+  "o": [
+   "True",
+   "False"
+  ],
+  "ok": 0,
+  "p": "No hay otro new. Es el mismo objeto."
+ },
+ {
+  "t": "¿Qué imprime?",
+  "c": "record Domicilio(string Cp);\n\nvar a = new Domicilio(\"64000\");\nvar b = new Domicilio(\"64000\");\nConsole.Write(a == b);",
+  "o": [
+   "True",
+   "False"
+  ],
+  "ok": 0,
+  "p": "record compara los datos."
+ },
+ {
+  "t": "¿Cuánto vale primero.Numero?",
+  "c": "class Turno\n{\n    public static int Contador = 0;\n    public int Numero;\n    public Turno() { Contador++; Numero = Contador; }\n}\n\nvar primero = new Turno();\nvar segundo = new Turno();\nvar tercero = new Turno();",
+  "o": [
+   "1",
+   "3"
+  ],
+  "ok": 0,
+  "p": "Numero es de cada turno."
+ },
+ {
+  "t": "¿Cuánto vale Turno.Contador?",
+  "c": "class Turno\n{\n    public static int Contador = 0;\n    public int Numero;\n    public Turno() { Contador++; Numero = Contador; }\n}\n\nvar primero = new Turno();\nvar segundo = new Turno();\nvar tercero = new Turno();",
+  "o": [
+   "1",
+   "3"
+  ],
+  "ok": 1,
+  "p": "Hay un solo contador para todos."
+ },
+ {
+  "t": "Un pedido pasa de pendiente a pagado. ¿Qué usas?",
+  "c": "",
+  "o": [
+   "class",
+   "record"
+  ],
+  "ok": 0,
+  "p": "Cambia con el tiempo e importa cuál es."
+ },
+ {
+  "t": "Un domicilio que no cambia. ¿Qué usas?",
+  "c": "",
+  "o": [
+   "class",
+   "record"
+  ],
+  "ok": 1,
+  "p": "Importan los datos."
+ }
+];
+</script>
+<script src="comun/practica.js"></script>
+</main>
+</body>
+</html>

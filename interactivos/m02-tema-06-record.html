@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 2, tema 6. class o record</title>
+<link rel="stylesheet" href="comun/estilos.css">
+</head>
+<body>
+<main>
+<p><a href="index.html">Todos los recursos</a></p>
+<h1>Módulo 2, tema 6. class o record</h1>
+<p class="suave">Los mismos datos, dos formas de declararlos.</p>
+<div id="app"></div>
+<script>
+window.OPCIONES = {
+ "pregunta": "¿Cómo declaras Concepto?",
+ "fijo": "var a = new Concepto(\"Soporte\", 1, 500m);\nvar b = new Concepto(\"Soporte\", 1, 500m);",
+ "opciones": [
+  {
+   "nombre": "class",
+   "codigo": "class Concepto\n{\n    public string Descripcion { get; set; }\n    public int Cantidad { get; set; }\n    public decimal Precio { get; set; }\n\n    public Concepto(string descripcion, int cantidad, decimal precio)\n    {\n        Descripcion = descripcion;\n        Cantidad = cantidad;\n        Precio = precio;\n    }\n}",
+   "filas": [
+    [
+     "a == b",
+     "False. Son dos objetos."
+    ],
+    [
+     "Console.WriteLine(a);",
+     "Concepto"
+    ],
+    [
+     "a.Precio = 1m;",
+     "Compila. Se puede cambiar."
+    ]
+   ],
+   "nota": "Pregunta si es el mismo objeto."
+  },
+  {
+   "nombre": "record",
+   "codigo": "record Concepto(string Descripcion, int Cantidad, decimal Precio);",
+   "filas": [
+    [
+     "a == b",
+     "True. Traen los mismos datos."
+    ],
+    [
+     "Console.WriteLine(a);",
+     "Concepto { Descripcion = Soporte, Cantidad = 1, Precio = 500 }"
+    ],
+    [
+     "a.Precio = 1m;",
+     "No compila (CS8852)."
+    ]
+   ],
+   "nota": "Pregunta si traen los mismos datos."
+  }
+ ]
+};
+</script>
+<script src="comun/opciones.js"></script>
+</main>
+</body>
+</html>

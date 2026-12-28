@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 2, tema 3. Constructores</title>
+<link rel="stylesheet" href="comun/estilos.css">
+</head>
+<body>
+<main>
+<p><a href="index.html">Todos los recursos</a></p>
+<h1>Módulo 2, tema 3. Constructores</h1>
+<p class="suave">Qué pasa, en orden, cuando escribo new.</p>
+<div id="app"></div>
+<script>
+window.RECORRIDO = [
+ {
+  "nombre": "Factura",
+  "codigo": [
+   "class Factura",
+   "{",
+   "  public string Estatus { get; private set; } = \"Vigente\";",
+   "  public string Nota { get; set; } = \"\";",
+   "  public decimal Total { get; }",
+   "",
+   "  public Factura(decimal total)",
+   "  {",
+   "    if (total <= 0)",
+   "      throw new ArgumentOutOfRangeException(nameof(total));",
+   "",
+   "    Total = total;",
+   "  }",
+   "}",
+   "",
+   "var f = new Factura(1000m) { Nota = \"Urgente\" };",
+   "var g = new Factura(-5m);"
+  ],
+  "pasos": [
+   [
+    [
+     15
+    ],
+    {
+     "Variables": {
+      "f": "sin asignar"
+     },
+     "El objeto que se crea": {
+      "Estatus": "null",
+      "Nota": "null",
+      "Total": "0"
+     }
+    },
+    "1. new aparta el espacio. Todo empieza en su valor por defecto."
+   ],
+   [
+    [
+     2,
+     3
+    ],
+    {
+     "Variables": {
+      "f": "sin asignar"
+     },
+     "El objeto que se crea": {
+      "Estatus": "\"Vigente\"",
+      "Nota": "\"\"",
+      "Total": "0"
+     }
+    },
+    "2. Se ponen los valores iniciales."
+   ],
+   [
+    [
+     6,
+     8
+    ],
+    {
+     "Variables": {
+      "f": "sin asignar"
+     },
+     "El objeto que se crea": {
+      "Estatus": "\"Vigente\"",
+      "Nota": "\"\"",
+      "Total": "0"
+     }
+    },
+    "3. Corre el constructor. Primero valida."
+   ],
+   [
+    [
+     11
+    ],
+    {
+     "Variables": {
+      "f": "sin asignar"
+     },
+     "El objeto que se crea": {
+      "Estatus": "\"Vigente\"",
+      "Nota": "\"\"",
+      "Total": "1000"
+     }
+    },
+    "El constructor asigna Total. Después nadie lo puede cambiar."
+   ],
+   [
+    [
+     15
+    ],
+    {
+     "Variables": {
+      "f": "la factura de 1000"
+     },
+     "El objeto que se crea": {
+      "Estatus": "\"Vigente\"",
+      "Nota": "\"Urgente\"",
+      "Total": "1000"
+     }
+    },
+    "4. Se ejecuta lo que está entre llaves y f recibe el objeto."
+   ],
+   [
+    [
+     16,
+     9
+    ],
+    {
+     "Variables": {
+      "f": "la factura de 1000",
+      "g": "nunca se asigna"
+     },
+     "El objeto que se crea": {
+      "(se descarta)": "-"
+     }
+    },
+    "El constructor lanza la excepción. Una factura de -5 no puede existir.",
+    {
+     "t": "Se ejecuta new Factura(-5m). ¿Queda en g una factura con total -5?",
+     "o": [
+      "Sí",
+      "No"
+     ],
+     "c": 1,
+     "f": "Revisa qué hace el constructor si total es menor o igual a 0."
+    }
+   ]
+  ]
+ }
+];
+</script>
+<script src="comun/recorrido.js"></script>
+</main>
+</body>
+</html>

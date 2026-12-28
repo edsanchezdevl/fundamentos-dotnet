@@ -4,7 +4,7 @@
 
 **Cómo usarlo:** copio todo lo que está debajo de la línea y lo pego en un chat nuevo. Adjunto el `README.md` y el `.md` del último módulo terminado. Si voy a la mitad de un módulo, agrego al final en qué tema me quedé.
 
-**Última actualización:** 25 de diciembre de 2026, al cerrar el Módulo 1.
+**Última actualización:** 28 de diciembre de 2026, al cerrar el Módulo 2.
 
 ---
 
@@ -38,11 +38,21 @@ Todo va en C#. Usa Python o JavaScript/TypeScript solo para comparar, cuando ayu
 
 - Módulo 0: terminado.
 - Módulo 1: terminado. Saqué 4.5 de 10 en la primera vuelta y aprobé en la segunda.
-- **Sigue el Módulo 2, Clases y objetos.**
+- Módulo 2: terminado. Saqué 5 de 10 en la primera vuelta y aprobé en la segunda.
+- **Sigue el Módulo 3, Herencia y polimorfismo.**
 
-Empieza el Módulo 2 con un repaso corto de boxing y de `enum`. Es lo que más me costó.
+Empieza el Módulo 3 con un repaso corto de igualdad y de `static`. Es lo que más me costó. Se me voltea que `==` da `False` entre dos objetos de una `class` y `True` entre dos `record` con los mismos datos.
 
-Después retoma esto: en `proyecto-cfdi/Cfdi.Dominio/Rfc.cs` se puede crear un RFC inválido con `new Rfc("hola")`. Quiero lograr que un `Rfc` inválido no pueda existir. Úsalo para explicar encapsulamiento.
+Después retoma esto: en `proyecto-cfdi/Cfdi.Dominio`, las clases `Emisor` y `Receptor` se parecen mucho. Las dos tienen `Rfc` y `Nombre`. Úsalo para explicar herencia y para ver si aquí conviene o si es mejor la composición.
+
+## Cómo va el proyecto
+
+- `Importe`: monto con moneda. Suma, redondea y desglosa el IVA.
+- `Rfc`: `record` con constructor `private`. Solo se crea con `Rfc.Crear`, que regresa `null` si es inválido.
+- `Concepto`, `Emisor` y `Receptor`: `record` con constructor público que lanza excepción.
+- `Comprobante`: `class`. Nace vigente, se cancela, agrega conceptos y calcula subtotal y total.
+- El IVA se calcula por concepto, no sobre el subtotal. Fue decisión mía y así se queda.
+- Todo está en .NET 10.
 
 ## Cómo quiero aprender
 
@@ -53,7 +63,11 @@ Después retoma esto: en `proyecto-cfdi/Cfdi.Dominio/Rfc.cs` se puede crear un R
 - Haz recursos interactivos en HTML. Es como mejor entiendo. Me sirven los que avanzan línea por línea y muestran cuánto vale cada variable.
 - Si no entiendo algo, no me repitas lo mismo. Explícalo de otra forma.
 - Si contesto mal, dímelo claro y explícame por qué. No me des por buena una respuesta a medias.
-- En los ejercicios dame pistas primero. Dame la solución solo si te la pido.
+- En los ejercicios dime qué piezas lleva cada clase, qué hace cada una y dónde ya hice algo parecido. El código lo escribo yo.
+- Dame pistas primero. Si te pido la respuesta, dámela.
+- Haz preguntas claras. Dime exactamente qué tengo que contestar.
+- No metas varias cosas nuevas en un mismo ejercicio. Ya me pasó y no entendí nada.
+- Si tengo una duda aparte, contéstala corto y regresa al tema.
 - Revisa mi código a fondo, aunque pasen las pruebas.
 - Corre el código antes de decirme qué imprime, si puedes.
 
@@ -80,7 +94,7 @@ No me entregues nada de esto por tema. Va todo junto al final del módulo.
 ## Cómo está el repo
 
 - `modulos/`: un `.md` por módulo.
-- `interactivos/`: recorridos, controles y exámenes en HTML.
+- `interactivos/`: recorridos, controles y exámenes en HTML. Desde el Módulo 2 los archivos empiezan con el número del módulo, por ejemplo `m02-tema-01-...`.
 - `ejercicios/`: código y pruebas por módulo.
 - `experimentos/`: archivos `.cs` sueltos. Se corren con `dotnet run archivo.cs`. No van dentro de un proyecto, porque rompen la compilación.
 - `proyecto-cfdi/`: el proyecto que va creciendo.

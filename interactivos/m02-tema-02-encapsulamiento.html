@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 2, tema 2. Encapsulamiento</title>
+<link rel="stylesheet" href="comun/estilos.css">
+</head>
+<body>
+<main>
+<p><a href="index.html">Todos los recursos</a></p>
+<h1>Módulo 2, tema 2. Encapsulamiento</h1>
+<p class="suave">Cambia cómo se declara Estatus y mira qué se permite desde afuera.</p>
+<div id="app"></div>
+<script>
+window.OPCIONES = {
+ "pregunta": "¿Cómo se declara Estatus?",
+ "opciones": [
+  {
+   "nombre": "{ get; set; }",
+   "codigo": "class Comprobante\n{\n    public string Estatus { get; set; }\n\n    public void Cancelar()\n    {\n        if (Estatus != \"Vigente\")\n            throw new InvalidOperationException(\"Solo se cancela un CFDI vigente.\");\n\n        Estatus = \"Cancelado\";\n    }\n}",
+   "filas": [
+    [
+     "Console.Write(cfdi.Estatus);",
+     "Compila.",
+     "bien"
+    ],
+    [
+     "cfdi.Estatus = \"Pagadoo\";",
+     "Compila, y ese es el problema. Quedó un estatus que no existe.",
+     "mal"
+    ],
+    [
+     "cfdi.Cancelar();",
+     "Compila, pero nadie está obligado a usarlo.",
+     "bien"
+    ]
+   ],
+   "nota": "Cualquiera cambia el dato. La regla se puede saltar."
+  },
+  {
+   "nombre": "{ get; private set; }",
+   "codigo": "class Comprobante\n{\n    public string Estatus { get; private set; }\n\n    public void Cancelar()\n    {\n        if (Estatus != \"Vigente\")\n            throw new InvalidOperationException(\"Solo se cancela un CFDI vigente.\");\n\n        Estatus = \"Cancelado\";\n    }\n}",
+   "filas": [
+    [
+     "Console.Write(cfdi.Estatus);",
+     "Compila.",
+     "bien"
+    ],
+    [
+     "cfdi.Estatus = \"Pagadoo\";",
+     "No compila (CS0272).",
+     "bien"
+    ],
+    [
+     "cfdi.Cancelar();",
+     "Compila. Es la única forma de cancelar.",
+     "bien"
+    ]
+   ],
+   "nota": "Todos leen, solo la clase cambia."
+  },
+  {
+   "nombre": "private",
+   "codigo": "class Comprobante\n{\n    private string Estatus { get; set; }\n\n    public void Cancelar()\n    {\n        if (Estatus != \"Vigente\")\n            throw new InvalidOperationException(\"Solo se cancela un CFDI vigente.\");\n\n        Estatus = \"Cancelado\";\n    }\n}",
+   "filas": [
+    [
+     "Console.Write(cfdi.Estatus);",
+     "No compila (CS0122).",
+     "mal"
+    ],
+    [
+     "cfdi.Estatus = \"Pagadoo\";",
+     "No compila (CS0122).",
+     "bien"
+    ],
+    [
+     "cfdi.Cancelar();",
+     "Compila.",
+     "bien"
+    ]
+   ],
+   "nota": "Afuera no se ve. Aquí sí hace falta leer el estatus."
+  }
+ ]
+};
+</script>
+<script src="comun/opciones.js"></script>
+</main>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica: arma la clase</title>
+<link rel="stylesheet" href="comun/estilos.css">
+</head>
+<body>
+<main>
+<p><a href="index.html">Todos los recursos</a></p>
+<h1>Práctica: arma la clase</h1>
+<p class="suave">Decide dónde va cada pieza.</p>
+<div id="app"></div>
+<script>
+window.PRACTICA = [
+ {
+  "t": "¿Dónde va esta pieza en el archivo de la clase Emisor?",
+  "c": "enum TipoPersona { Moral = 1, Fisica = 2 }",
+  "o": [
+   "Fuera de la clase",
+   "Dentro de la clase",
+   "Dentro del constructor"
+  ],
+  "ok": 0,
+  "p": "Es otro tipo, igual que una clase."
+ },
+ {
+  "t": "¿Dónde va esta pieza en el archivo de la clase Emisor?",
+  "c": "public string Nombre { get; }",
+  "o": [
+   "Fuera de la clase",
+   "Dentro de la clase",
+   "Dentro del constructor"
+  ],
+  "ok": 1,
+  "p": "Es un dato de cada emisor."
+ },
+ {
+  "t": "¿Dónde va esta pieza en el archivo de la clase Emisor?",
+  "c": "public Emisor(string nombre)\n{\n}",
+  "o": [
+   "Fuera de la clase",
+   "Dentro de la clase",
+   "Dentro del constructor"
+  ],
+  "ok": 1,
+  "p": "El constructor es parte de la clase. No lleva class ni record."
+ },
+ {
+  "t": "¿Dónde va esta pieza en el archivo de la clase Emisor?",
+  "c": "Nombre = nombre;",
+  "o": [
+   "Fuera de la clase",
+   "Dentro de la clase",
+   "Dentro del constructor"
+  ],
+  "ok": 2,
+  "p": "Es una instrucción. Nunca va suelta."
+ },
+ {
+  "t": "¿Dónde va esta pieza en el archivo de la clase Emisor?",
+  "c": "public string Saludar()\n{\n    return \"Soy \" + Nombre;\n}",
+  "o": [
+   "Fuera de la clase",
+   "Dentro de la clase",
+   "Dentro del constructor"
+  ],
+  "ok": 1,
+  "p": "Es algo que el emisor sabe hacer."
+ }
+];
+</script>
+<script src="comun/practica.js"></script>
+</main>
+</body>
+</html>
